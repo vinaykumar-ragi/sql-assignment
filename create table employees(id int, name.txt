@@ -1,0 +1,85 @@
+create table employees(id int, name varchar(30), age int, salary bigint, department varchar(30));
+
+insert into employees values(1,'siddhu',25,40000,'saleslead'),(2,'nithin',24,42000,'tech'),(3,'tharun',26,55000,'sales');
+
+select * from employees;
++----+--------+-----+--------+------------+
+| id | name   | age | salary | department |
++----+--------+-----+--------+------------+
+|  1 | siddhu |  25 |  40000 | saleslead  |
+|  2 | nithin |  24 |  42000 | tech       |
+|  3 | tharun |  26 |  55000 | sales      |
++----+--------+-----+--------+------------+
+3 rows in set (0.0016 sec)
+
+insert into employees values(4,'vishwa',25,62000,'sales'),(5,'nithin',33,60000,'tech'),(6,'ram',30,51000,'marketing');
+
+select * from employees;
++----+--------+-----+--------+------------+
+| id | name   | age | salary | department |
++----+--------+-----+--------+------------+
+|  1 | siddhu |  25 |  40000 | saleslead  |
+|  2 | nithin |  24 |  42000 | tech       |
+|  3 | tharun |  26 |  55000 | sales      |
+|  4 | vishwa |  25 |  62000 | sales      |
+|  5 | nithin |  33 |  60000 | tech       |
+|  6 | ram    |  30 |  51000 | marketing  |
++----+--------+-----+--------+------------+
+6 rows in set (0.0015 sec)
+
+insert into employees values(7,'ganesh',40,49000,'marketing'),(8,'suresh',41,59000,'tech'),(9,'arjun',36,44000,'marketing'),(10,'ravi',42,68000,'marketing');
+
+select * from employees;
++----+--------+-----+--------+------------+
+| id | name   | age | salary | department |
++----+--------+-----+--------+------------+
+|  1 | siddhu |  25 |  40000 | saleslead  |
+|  2 | nithin |  24 |  42000 | tech       |
+|  3 | tharun |  26 |  55000 | sales      |
+|  4 | vishwa |  25 |  62000 | sales      |
+|  5 | nithin |  33 |  60000 | tech       |
+|  6 | ram    |  30 |  51000 | marketing  |
+|  7 | ganesh |  40 |  49000 | marketing  |
+|  8 | suresh |  41 |  59000 | tech       |
+|  9 | arjun  |  36 |  44000 | marketing  |
+| 10 | ravi   |  42 |  68000 | marketing  |
++----+--------+-----+--------+------------+
+10 rows in set (0.0015 sec)
+
+select * from employees where salary > 50000;
++----+--------+-----+--------+------------+
+| id | name   | age | salary | department |
++----+--------+-----+--------+------------+
+|  3 | tharun |  26 |  55000 | sales      |
+|  4 | vishwa |  25 |  62000 | sales      |
+|  5 | nithin |  33 |  60000 | tech       |
+|  6 | ram    |  30 |  51000 | marketing  |
+|  8 | suresh |  41 |  59000 | tech       |
+| 10 | ravi   |  42 |  68000 | marketing  |
++----+--------+-----+--------+------------+
+6 rows in set (0.0016 sec)
+select * from employees where age between 25 and 40;
++----+--------+-----+--------+------------+
+| id | name   | age | salary | department |
++----+--------+-----+--------+------------+
+|  2 | nithin |  24 |  42000 | tech       |
+|  3 | tharun |  26 |  55000 | sales      |
+|  5 | nithin |  33 |  60000 | tech       |
+|  6 | ram    |  30 |  51000 | marketing  |
+|  7 | ganesh |  40 |  49000 | marketing  |
+|  8 | suresh |  41 |  59000 | tech       |
+|  9 | arjun  |  36 |  44000 | marketing  |
+| 10 | ravi   |  42 |  68000 | marketing  |
++----+--------+-----+--------+------------+
+8 rows in set (0.0016 sec)
+
+select * from employees where department = 'marketing' and salary < 60000;
++----+--------+-----+--------+------------+
+| id | name   | age | salary | department |
++----+--------+-----+--------+------------+
+|  6 | ram    |  30 |  51000 | marketing  |
+|  7 | ganesh |  40 |  49000 | marketing  |
+|  9 | arjun  |  36 |  44000 | marketing  |
++----+--------+-----+--------+------------+
+3 rows in set (0.0014 sec)
+
